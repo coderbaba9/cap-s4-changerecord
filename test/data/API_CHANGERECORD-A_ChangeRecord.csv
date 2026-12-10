@@ -1,0 +1,3 @@
+ChangeRecordUUID;ChangeRecord;ChangeRecordType;ChangeRecordDescription;CreatedByUser
+0a1b2c3d-0000-4000-8000-000000000001;CR0001;ZCR1;Update BOM for pump housing;ALICE
+0a1b2c3d-0000-4000-8000-000000000002;CR0002;ZCR1;New drawing revision;BOB

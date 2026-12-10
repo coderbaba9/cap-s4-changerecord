@@ -1,0 +1,51 @@
+## REST Client file for VS Code / SAP Business Application Studio.
+## Start the app with `cds watch` (mock mode) or `cds watch --profile direct`.
+## alice is a CAP built-in test user; locally she logs in with an empty password.
+
+@base = http://localhost:4004/change-records
+@auth = Basic alice:
+@id = 0a1b2c3d-0000-4000-8000-000000000001
+
+### READ: first 5 records with total count
+GET {{base}}/ChangeRecords?$top=5&$count=true
+Authorization: {{auth}}
+
+### READ: one record
+GET {{base}}/ChangeRecords({{id}})
+Authorization: {{auth}}
+
+### READ: filter and sort
+GET {{base}}/ChangeRecords?$filter=ChangeRecordType eq 'ZCR1'&$orderby=ChangeRecord desc
+Authorization: {{auth}}
+
+### CREATE
+# Against a real system, send the mandatory fields of YOUR generated model.
+# The field names below belong to the local test stub.
+POST {{base}}/ChangeRecords
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "ChangeRecordType": "ZCR1",
+  "ChangeRecordDescription": "Created through CAP"
+}
+
+### CREATE with an empty body: expect 400 from the CAP validation
+POST {{base}}/ChangeRecords
+Authorization: {{auth}}
+Content-Type: application/json
+
+{}
+
+### UPDATE: send only the fields you change
+PATCH {{base}}/ChangeRecords({{id}})
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "ChangeRecordDescription": "Changed through CAP"
+}
+
+### DELETE
+DELETE {{base}}/ChangeRecords(0a1b2c3d-0000-4000-8000-000000000002)
+Authorization: {{auth}}
